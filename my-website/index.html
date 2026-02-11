@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor's Path Academy - Medical Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-container">
+        <img id="background-image" src="" alt="Background" style="display: none;">
+        <div class="overlay"></div>
+    </div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00d4ff"/>
+                            <stop offset="100%" style="stop-color:#0099cc"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Background circle -->
+                    <circle cx="50" cy="50" r="48" fill="none" stroke="url(#logoGradient)" stroke-width="2"/>
+                    <!-- Medical cross -->
+                    <rect x="45" y="25" width="10" height="50" rx="2" fill="url(#logoGradient)"/>
+                    <rect x="25" y="45" width="50" height="10" rx="2" fill="url(#logoGradient)"/>
+                    <!-- Book symbol -->
+                    <path d="M30 75 L50 70 L70 75 L70 85 L50 80 L30 85 Z" fill="url(#logoGradient)" opacity="0.8"/>
+                    <!-- Graduation cap -->
+                    <rect x="35" y="20" width="30" height="5" rx="1" fill="url(#logoGradient)"/>
+                    <polygon points="35,20 65,20 50,10" fill="url(#logoGradient)"/>
+                    <!-- Decorative elements -->
+                    <circle cx="50" cy="50" r="4" fill="url(#logoGradient)"/>
+                    <circle cx="50" cy="35" r="2" fill="url(#logoGradient)" opacity="0.6"/>
+                    <circle cx="50" cy="65" r="2" fill="url(#logoGradient)" opacity="0.6"/>
+                </svg>
+            </div>
+            <div class="title-container">
+                <h1 class="title">Doctor's Path Academy</h1>
+                <p class="subtitle">Excellence in Medical Education</p>
+            </div>
+        </header>
+        
+        <!-- File Selection Screen -->
+        <div id="file-selection" class="screen active">
+            <h2 class="section-title">Choose Your Quiz</h2>
+            <div class="file-grid">
+                <div class="file-card" onclick="selectFile('formative1')">
+                    <div class="file-icon">📚</div>
+                    <h3>Formative 1</h3>
+                    <p>75 Questions</p>
+                    <span class="file-tag">Hematology & Parasitology</span>
+                </div>
+                <div class="file-card" onclick="selectFile('formativeFirstWeek')">
+                    <div class="file-icon">🩸</div>
+                    <h3>Formative First Week</h3>
+                    <p>75 Questions</p>
+                    <span class="file-tag">Hematology & Immunology</span>
+                </div>
+                <div class="file-card" onclick="selectFile('formativePreExam')">
+                    <div class="file-icon">📝</div>
+                    <h3>Formative Pre-Exam</h3>
+                    <p>47 Questions</p>
+                    <span class="file-tag">Comprehensive Review</span>
+                </div>
+                <div class="file-card" onclick="selectFile('formativeThirdWeek')">
+                    <div class="file-icon">🔬</div>
+                    <h3>Formative Third Week</h3>
+                    <p>70 Questions</p>
+                    <span class="file-tag">Advanced Topics</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mode Selection Screen -->
+        <div id="mode-selection" class="screen">
+            <h2 class="section-title">Select Quiz Mode</h2>
+            <div class="mode-cards">
+                <div class="mode-card practice" onclick="selectMode('practice')">
+                    <div class="mode-icon">📖</div>
+                    <h3>Practice Mode</h3>
+                    <p>Get instant feedback on your answers</p>
+                    <ul class="mode-features">
+                        <li>✓ See correct/incorrect immediately</li>
+                        <li>✓ Learn as you quiz</li>
+                        <li>✓ No time pressure</li>
+                    </ul>
+                </div>
+                <div class="mode-card test" onclick="selectMode('test')">
+                    <div class="mode-icon">🎯</div>
+                    <h3>Test Mode</h3>
+                    <p>Test your knowledge without hints</p>
+                    <ul class="mode-features">
+                        <li>✓ No answer feedback</li>
+                        <li>✓ Simulates real exam</li>
+                        <li>✓ Results at the end</li>
+                    </ul>
+                </div>
+            </div>
+            <button class="back-btn" onclick="goBack()">← Back</button>
+        </div>
+        
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <span id="quiz-title">Quiz Title</span>
+                    <span id="mode-badge" class="mode-badge"></span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <span id="question-counter">Question 1 of 10</span>
+                </div>
+            </div>
+            
+            <div class="question-container">
+                <div id="question-text" class="question-text"></div>
+                <div id="options-container" class="options-container"></div>
+            </div>
+            
+            <div class="quiz-controls">
+                <button id="prev-btn" class="nav-btn" onclick="previousQuestion()">← Previous</button>
+                <button id="next-btn" class="nav-btn" onclick="nextQuestion()">Next →</button>
+                <button id="finish-btn" class="finish-btn" onclick="finishQuiz()" style="display: none;">Finish Quiz</button>
+            </div>
+            
+            <div id="feedback-container" class="feedback-container" style="display: none;">
+                <div id="feedback-message" class="feedback-message"></div>
+            </div>
+        </div>
+        
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-container">
+                <div class="results-header">
+                    <h2>Quiz Complete!</h2>
+                    <div class="score-circle">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="#333" stroke-width="8"/>
+                            <circle id="score-circle" cx="50" cy="50" r="45" fill="none" stroke="#00d4ff" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="283"/>
+                        </svg>
+                        <div class="score-text">
+                            <span id="score-percentage">0%</span>
+                            <span id="score-details">0/0 correct</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="results-stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="correct-count">0</span>
+                        <span class="stat-label">Correct</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="incorrect-count">0</span>
+                        <span class="stat-label">Incorrect</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="unanswered-count">0</span>
+                        <span class="stat-label">Unanswered</span>
+                    </div>
+                </div>
+                
+                <div class="results-actions">
+                    <button class="restart-btn" onclick="restartQuiz()">🔄 Try Again</button>
+                    <button class="new-quiz-btn" onclick="newQuiz()">📚 New Quiz</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="questions.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>
